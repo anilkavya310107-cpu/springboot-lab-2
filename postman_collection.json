@@ -1,0 +1,318 @@
+{
+  "info": {
+    "name": "Peer Tutoring Exchange - Lab 02",
+    "_postman_id": "b6d9f1a0-2b3c-4d5e-8f9a-0b1c2d3e4f5a",
+    "description": "Postman collection for Peer Tutoring Exchange (TutorProfile and TutoringOffer APIs).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "profileId",
+      "value": "1"
+    },
+    {
+      "key": "offerId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Tutor Profiles",
+      "item": [
+        {
+          "name": "Create Profile (Asha Rao)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Asha Rao\",\n  \"email\": \"asha@example.test\",\n  \"bio\": \"Teaches Java to beginners\",\n  \"tags\": [\"java\"]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/profiles",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "profiles"]
+            }
+          }
+        },
+        {
+          "name": "List All Profiles",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/profiles",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "profiles"]
+            }
+          }
+        },
+        {
+          "name": "Get Profile by ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/profiles/{{profileId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "profiles", "{{profileId}}"]
+            }
+          }
+        },
+        {
+          "name": "Search Profiles by Tag (Mixed Case)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/profiles/search?tag=JaVa",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "profiles", "search"],
+              "query": [
+                {
+                  "key": "tag",
+                  "value": "JaVa"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Replace Profile (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Asha Rao\",\n  \"email\": \"asha@example.test\",\n  \"bio\": \"Teaches Core Java and OOP to beginners\",\n  \"tags\": [\"java\", \"oop\"]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/profiles/{{profileId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "profiles", "{{profileId}}"]
+            }
+          }
+        },
+        {
+          "name": "Patch Profile (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bio\": \"Teaches Core Java, OOP, and Collections to beginners\",\n  \"name\": null\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/profiles/{{profileId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "profiles", "{{profileId}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Tutoring Offers",
+      "item": [
+        {
+          "name": "Create Listing (Java collections practice)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Java collections practice\",\n  \"description\": \"Beginner exercises on lists and maps\",\n  \"tags\": [\"collections\"],\n  \"ownerId\": {{profileId}}\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/listings",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "listings"]
+            }
+          }
+        },
+        {
+          "name": "List All Listings",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/listings",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "listings"]
+            }
+          }
+        },
+        {
+          "name": "Get Listing by ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/listings/{{offerId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "listings", "{{offerId}}"]
+            }
+          }
+        },
+        {
+          "name": "Search Listings by Tag (Mixed Case)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/listings/search?tag=COLLECTIONS",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "listings", "search"],
+              "query": [
+                {
+                  "key": "tag",
+                  "value": "COLLECTIONS"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Listings by Owner",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/listings/by-owner/{{profileId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "listings", "by-owner", "{{profileId}}"]
+            }
+          }
+        },
+        {
+          "name": "Replace Listing (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Java Collections & Streams\",\n  \"description\": \"Beginner to intermediate exercises on lists, maps, and streams\",\n  \"tags\": [\"collections\", \"streams\"],\n  \"ownerId\": {{profileId}}\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/listings/{{offerId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "listings", "{{offerId}}"]
+            }
+          }
+        },
+        {
+          "name": "Patch Listing (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Java Collections Workshop\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/listings/{{offerId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "listings", "{{offerId}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Error & Edge Cases",
+      "item": [
+        {
+          "name": "Duplicate Email (409 Conflict)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Duplicate User\",\n  \"email\": \"ASHA@EXAMPLE.TEST\",\n  \"bio\": \"Should conflict\",\n  \"tags\": [\"java\"]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/profiles",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "profiles"]
+            }
+          }
+        },
+        {
+          "name": "Invalid Input (400 Bad Request)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"\",\n  \"email\": \"invalid-email\",\n  \"bio\": \"\",\n  \"tags\": []\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/profiles",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "profiles"]
+            }
+          }
+        },
+        {
+          "name": "Missing Profile (404 Not Found)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/profiles/99999",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "profiles", "99999"]
+            }
+          }
+        },
+        {
+          "name": "Unknown Owner Listings (404 Not Found)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/listings/by-owner/99999",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "listings", "by-owner", "99999"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
